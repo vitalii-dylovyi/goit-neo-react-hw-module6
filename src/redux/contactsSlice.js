@@ -22,8 +22,7 @@ const contactsSlice = createSlice({
       },
     },
     deleteContact(state, action) {
-      const index = state.findIndex((task) => task.id === action.payload);
-      state.splice(index, 1);
+      state.items = state.items.filter((i) => i.id !== action.payload);
     },
   },
 });
